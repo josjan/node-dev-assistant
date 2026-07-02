@@ -1,0 +1,614 @@
+[
+  {
+    "id": "api-reference.md-0",
+    "content": "# TaskFlow API Reference",
+    "metadata": {
+      "source": "api-reference.md",
+      "heading": "(Introducción)",
+      "position": 0,
+      "charCount": 24
+    },
+    "embeddingsPreview": [
+      -0.02099609375,
+      0.024993896484375,
+      -0.0009284019470214844,
+      -0.0288848876953125,
+      0.0355224609375
+    ],
+    "embeddingDims": 1536
+  },
+  {
+    "id": "api-reference.md-1",
+    "content": "# TaskFlow API Reference\n\n## Base URL\n\n```\nhttps://api.taskflow.app/v1\n```\n\nPara desarrollo local:\n\n```\nhttp://localhost:3000/v1\n```",
+    "metadata": {
+      "source": "api-reference.md",
+      "heading": "## Base URL",
+      "position": 1,
+      "charCount": 132
+    },
+    "embeddingsPreview": [
+      -0.0083465576171875,
+      0.0089874267578125,
+      0.05865478515625,
+      -0.026275634765625,
+      0.03997802734375
+    ],
+    "embeddingDims": 1536
+  },
+  {
+    "id": "api-reference.md-2",
+    "content": "```\nhttp://localhost:3000/v1\n```\n\n## Autenticación\n\nTaskFlow usa **Bearer tokens (JWT)** para autenticar todas las requests a endpoints protegidos.\n\n### Obtener un token\n\n```http\nPOST /v1/auth/login\nC...",
+    "metadata": {
+      "source": "api-reference.md",
+      "heading": "## Autenticación",
+      "position": 2,
+      "charCount": 1413
+    },
+    "embeddingsPreview": [
+      -0.0184478759765625,
+      0.005023956298828125,
+      0.04534912109375,
+      -0.0175628662109375,
+      0.05029296875
+    ],
+    "embeddingDims": 1536
+  },
+  {
+    "id": "api-reference.md-3",
+    "content": "## Tareas\n\n## Tareas,### Modelo de Tarea,```typescript\ninterface Task {\n  id: string;              // \"tsk_01HXYZ123\"\n  title: string;           // Máximo 255 caracteres\n  description?: string;    // ...",
+    "metadata": {
+      "source": "api-reference.md",
+      "heading": "## Tareas",
+      "position": 3,
+      "charCount": 3733
+    },
+    "embeddingsPreview": [
+      -0.0308685302734375,
+      0.05169677734375,
+      0.0243682861328125,
+      -0.01422882080078125,
+      0.01873779296875
+    ],
+    "embeddingDims": 1536
+  },
+  {
+    "id": "api-reference.md-4",
+    "content": "## Tareas\n\n## Tareas,### Modelo de Tarea,```typescript\ninterface Task {\n  id: string;              // \"tsk_01HXYZ123\"\n  title: string;           // Máximo 255 caracteres\n  description?: string;    // ...",
+    "metadata": {
+      "source": "api-reference.md",
+      "heading": "## Tareas",
+      "position": 4,
+      "charCount": 3744
+    },
+    "embeddingsPreview": [
+      -0.037750244140625,
+      0.05303955078125,
+      0.0240631103515625,
+      -0.017333984375,
+      0.01215362548828125
+    ],
+    "embeddingDims": 1536
+  },
+  {
+    "id": "api-reference.md-5",
+    "content": "## Tareas\n\n## Tareas\n\n### Modelo de Tarea\n\n```typescript\ninterface Task {\n  id: string;              // \"tsk_01HXYZ123\"\n  title: string;           // Máximo 255 caracteres\n  description?: string;    /...",
+    "metadata": {
+      "source": "api-reference.md",
+      "heading": "## Tareas",
+      "position": 5,
+      "charCount": 1596
+    },
+    "embeddingsPreview": [
+      -0.033843994140625,
+      0.04315185546875,
+      0.014068603515625,
+      -0.0028362274169921875,
+      0.01155853271484375
+    ],
+    "embeddingDims": 1536
+  },
+  {
+    "id": "api-reference.md-6",
+    "content": "## Tareas\n\n**Respuesta (200):**\n\n```json\n{\n  \"data\": [\n    {\n      \"id\": \"tsk_01HXYZ123\",\n      \"title\": \"Implementar autenticación JWT\",\n      \"status\": \"in_progress\",\n      \"priority\": \"high\",\n     ...",
+    "metadata": {
+      "source": "api-reference.md",
+      "heading": "## Tareas",
+      "position": 6,
+      "charCount": 1996
+    },
+    "embeddingsPreview": [
+      -0.01800537109375,
+      0.044097900390625,
+      0.0261688232421875,
+      -0.018341064453125,
+      0.003795623779296875
+    ],
+    "embeddingDims": 1536
+  },
+  {
+    "id": "api-reference.md-7",
+    "content": "## Tareas\n\n### DELETE /tasks/:id — Eliminar tarea\n\n```http\nDELETE /v1/tasks/tsk_01HXYZ123\nAuthorization: Bearer {token}\n```\n\n**Respuesta (204):** Sin body.\n\n> **Nota:** Solo el creador de la tarea o u...",
+    "metadata": {
+      "source": "api-reference.md",
+      "heading": "## Tareas",
+      "position": 7,
+      "charCount": 251
+    },
+    "embeddingsPreview": [
+      0.0261383056640625,
+      0.0474853515625,
+      0.04791259765625,
+      -0.0185089111328125,
+      0.01174163818359375
+    ],
+    "embeddingDims": 1536
+  },
+  {
+    "id": "api-reference.md-8",
+    "content": "---\n\n## Proyectos\n\n### Modelo de Proyecto\n\n```typescript\ninterface Project {\n  id: string;              // \"prj_01HXYZ999\"\n  name: string;\n  description?: string;\n  ownerId: string;         // Usuario...",
+    "metadata": {
+      "source": "api-reference.md",
+      "heading": "## Proyectos",
+      "position": 8,
+      "charCount": 1137
+    },
+    "embeddingsPreview": [
+      -0.05462646484375,
+      -0.00397491455078125,
+      0.017822265625,
+      -0.0009002685546875,
+      0.0231475830078125
+    ],
+    "embeddingDims": 1536
+  },
+  {
+    "id": "api-reference.md-9",
+    "content": "---\n\n## Usuarios\n\n### GET /users/me — Perfil del usuario actual\n\n```http\nGET /v1/users/me\nAuthorization: Bearer {token}\n```\n\n**Respuesta (200):**\n\n```json\n{\n  \"data\": {\n    \"id\": \"usr_01HXYZ123\",\n    ...",
+    "metadata": {
+      "source": "api-reference.md",
+      "heading": "## Usuarios",
+      "position": 9,
+      "charCount": 565
+    },
+    "embeddingsPreview": [
+      0.0102691650390625,
+      0.0250244140625,
+      0.008392333984375,
+      0.00543212890625,
+      0.00308990478515625
+    ],
+    "embeddingDims": 1536
+  },
+  {
+    "id": "api-reference.md-10",
+    "content": "---\n\n## Rate Limiting\n\nCada usuario autenticado puede hacer **100 requests por minuto**.\n\nLos headers de rate limiting están presentes en todas las respuestas:\n\n```http\nX-RateLimit-Limit: 100\nX-RateLi...",
+    "metadata": {
+      "source": "api-reference.md",
+      "heading": "## Rate Limiting",
+      "position": 10,
+      "charCount": 495
+    },
+    "embeddingsPreview": [
+      0.0028533935546875,
+      0.01318359375,
+      0.0628662109375,
+      -0.00841522216796875,
+      -0.008056640625
+    ],
+    "embeddingDims": 1536
+  },
+  {
+    "id": "api-reference.md-11",
+    "content": "---\n\n## Paginación\n\nTaskFlow usa **paginación cursor-based** para manejar eficientemente colecciones grandes.\n\n### Iterar todas las páginas\n\n```typescript\nlet cursor: string | undefined;\nlet allTasks:...",
+    "metadata": {
+      "source": "api-reference.md",
+      "heading": "## Paginación",
+      "position": 11,
+      "charCount": 559
+    },
+    "embeddingsPreview": [
+      0.0160064697265625,
+      0.035308837890625,
+      0.0382080078125,
+      0.005706787109375,
+      0.034759521484375
+    ],
+    "embeddingDims": 1536
+  },
+  {
+    "id": "api-reference.md-12",
+    "content": "---\n\n## Códigos de Error\n\n| Código | Descripción |\n|--------|-------------|\n| `400` | Bad Request — Datos inválidos en el body |\n| `401` | Unauthorized — Token ausente o expirado |\n| `403` | Forbidden...",
+    "metadata": {
+      "source": "api-reference.md",
+      "heading": "## Códigos de Error",
+      "position": 12,
+      "charCount": 734
+    },
+    "embeddingsPreview": [
+      0.018951416015625,
+      0.0440673828125,
+      0.01898193359375,
+      0.0092620849609375,
+      0.0114593505859375
+    ],
+    "embeddingDims": 1536
+  },
+  {
+    "id": "getting-started.md-0",
+    "content": "# Getting Started con TaskFlow API\n\nEste guía te lleva desde cero hasta hacer tu primera request en menos de 5 minutos.",
+    "metadata": {
+      "source": "getting-started.md",
+      "heading": "(Introducción)",
+      "position": 0,
+      "charCount": 119
+    },
+    "embeddingsPreview": [
+      -0.004367828369140625,
+      -0.0048828125,
+      0.0174102783203125,
+      -0.01210784912109375,
+      0.036376953125
+    ],
+    "embeddingDims": 1536
+  },
+  {
+    "id": "getting-started.md-1",
+    "content": "Este guía te lleva desde cero hasta hacer tu primera request en menos de 5 minutos.\n\n## Quick Start — 5 minutos\n\n### Paso 1: Obtener tus credenciales\n\n1. Crea una cuenta en [taskflow.app/signup](https...",
+    "metadata": {
+      "source": "getting-started.md",
+      "heading": "## Quick Start — 5 minutos",
+      "position": 1,
+      "charCount": 1241
+    },
+    "embeddingsPreview": [
+      -0.0224609375,
+      -0.007122039794921875,
+      -0.001407623291015625,
+      -0.03045654296875,
+      0.027618408203125
+    ],
+    "embeddingDims": 1536
+  },
+  {
+    "id": "getting-started.md-2",
+    "content": "---\n\n## Autenticación con JWT\n\nTaskFlow usa JWT (JSON Web Tokens) con algoritmo RS256.\n\n### Flujo de autenticación\n\n```\nUsuario → POST /auth/login → [accessToken (15min) + refreshToken (7 días)]\n     ...",
+    "metadata": {
+      "source": "getting-started.md",
+      "heading": "## Autenticación con JWT",
+      "position": 2,
+      "charCount": 1836
+    },
+    "embeddingsPreview": [
+      -0.032135009765625,
+      0.024627685546875,
+      0.0310821533203125,
+      -0.00958251953125,
+      0.047027587890625
+    ],
+    "embeddingDims": 1536
+  },
+  {
+    "id": "getting-started.md-3",
+    "content": "---\n\n## Webhooks\n\nLos webhooks permiten que TaskFlow notifique a tu aplicación cuando ocurren eventos importantes.\n\n### Eventos disponibles\n\n| Evento | Descripción |\n|--------|-------------|\n| `task.c...",
+    "metadata": {
+      "source": "getting-started.md",
+      "heading": "## Webhooks",
+      "position": 3,
+      "charCount": 1684
+    },
+    "embeddingsPreview": [
+      -0.018524169921875,
+      0.030242919921875,
+      -0.014617919921875,
+      -0.0158233642578125,
+      0.01502227783203125
+    ],
+    "embeddingDims": 1536
+  },
+  {
+    "id": "getting-started.md-4",
+    "content": "---\n\n## SDKs oficiales\n\n### JavaScript / TypeScript\n\n```bash\nnpm install @taskflow/sdk\n```\n\n```typescript\nimport { TaskFlowClient } from \"@taskflow/sdk\";\n\nconst client = new TaskFlowClient({\n  apiKey:...",
+    "metadata": {
+      "source": "getting-started.md",
+      "heading": "## SDKs oficiales",
+      "position": 4,
+      "charCount": 864
+    },
+    "embeddingsPreview": [
+      -0.006946563720703125,
+      0.036529541015625,
+      0.029876708984375,
+      -0.0242462158203125,
+      0.035400390625
+    ],
+    "embeddingDims": 1536
+  },
+  {
+    "id": "getting-started.md-5",
+    "content": "## Preguntas Frecuentes (FAQ)\n\n## Preguntas Frecuentes (FAQ),### ¿Cómo manejo la paginación en colecciones grandes?,TaskFlow usa paginación cursor-based. El campo `nextCursor` de la respuesta es el cu...",
+    "metadata": {
+      "source": "getting-started.md",
+      "heading": "## Preguntas Frecuentes (FAQ)",
+      "position": 5,
+      "charCount": 2799
+    },
+    "embeddingsPreview": [
+      -0.0159149169921875,
+      0.01995849609375,
+      0.038482666015625,
+      -0.0043182373046875,
+      0.0084228515625
+    ],
+    "embeddingDims": 1536
+  },
+  {
+    "id": "getting-started.md-6",
+    "content": "## Preguntas Frecuentes (FAQ)\n\n## Preguntas Frecuentes (FAQ),### ¿Cómo manejo la paginación en colecciones grandes?,TaskFlow usa paginación cursor-based. El campo `nextCursor` de la respuesta es el cu...",
+    "metadata": {
+      "source": "getting-started.md",
+      "heading": "## Preguntas Frecuentes (FAQ)",
+      "position": 6,
+      "charCount": 2830
+    },
+    "embeddingsPreview": [
+      -0.016876220703125,
+      0.02581787109375,
+      0.054595947265625,
+      0.0003838539123535156,
+      0.006542205810546875
+    ],
+    "embeddingDims": 1536
+  },
+  {
+    "id": "getting-started.md-7",
+    "content": "## Preguntas Frecuentes (FAQ)\n\n## Preguntas Frecuentes (FAQ)\n\n### ¿Cómo manejo la paginación en colecciones grandes?\n\nTaskFlow usa paginación cursor-based. El campo `nextCursor` de la respuesta es el ...",
+    "metadata": {
+      "source": "getting-started.md",
+      "heading": "## Preguntas Frecuentes (FAQ)",
+      "position": 7,
+      "charCount": 1946
+    },
+    "embeddingsPreview": [
+      -0.006801605224609375,
+      0.0238037109375,
+      0.06396484375,
+      0.01140594482421875,
+      0.037078857421875
+    ],
+    "embeddingDims": 1536
+  },
+  {
+    "id": "getting-started.md-8",
+    "content": "## Preguntas Frecuentes (FAQ)\n\nSí. La API acepta cualquier cliente HTTP que soporte JSON. Ejemplos con otras herramientas:\n\n```bash\n# Con HTTPie\nhttp POST api.taskflow.app/v1/tasks \\\n  Authorization:\"...",
+    "metadata": {
+      "source": "getting-started.md",
+      "heading": "## Preguntas Frecuentes (FAQ)",
+      "position": 8,
+      "charCount": 1002
+    },
+    "embeddingsPreview": [
+      -0.0189208984375,
+      -0.01071929931640625,
+      0.0193023681640625,
+      0.00792694091796875,
+      -0.00542449951171875
+    ],
+    "embeddingDims": 1536
+  },
+  {
+    "id": "README.md-0",
+    "content": "# TaskFlow API\n\nTaskFlow es una API REST moderna para gestión de tareas y proyectos en equipo. Diseñada para ser simple, rápida y segura, permite a los developers integrar gestión de tareas en cualqui...",
+    "metadata": {
+      "source": "README.md",
+      "heading": "(Introducción)",
+      "position": 0,
+      "charCount": 214
+    },
+    "embeddingsPreview": [
+      0.01416015625,
+      0.0242919921875,
+      0.0217742919921875,
+      -0.0267181396484375,
+      0.050384521484375
+    ],
+    "embeddingDims": 1536
+  },
+  {
+    "id": "README.md-1",
+    "content": "TaskFlow es una API REST moderna para gestión de tareas y proyectos en equipo. Diseñada para ser simple, rápida y segura, permite a los developers integrar gestión de tareas en cualquier aplicación.\n\n...",
+    "metadata": {
+      "source": "README.md",
+      "heading": "## Features principales",
+      "position": 1,
+      "charCount": 739
+    },
+    "embeddingsPreview": [
+      0.0033321380615234375,
+      0.04046630859375,
+      0.032073974609375,
+      -0.004364013671875,
+      0.0190887451171875
+    ],
+    "embeddingDims": 1536
+  },
+  {
+    "id": "README.md-2",
+    "content": "- **Gestión de tareas** — CRUD completo con prioridades, fechas límite, etiquetas y estados\n- **Proyectos** — Organiza tareas en proyectos con miembros y permisos\n- **Colaboración** — Asigna tareas, c...",
+    "metadata": {
+      "source": "README.md",
+      "heading": "## Tech Stack",
+      "position": 2,
+      "charCount": 836
+    },
+    "embeddingsPreview": [
+      -0.0177001953125,
+      0.037811279296875,
+      0.03826904296875,
+      -0.0101318359375,
+      0.03692626953125
+    ],
+    "embeddingDims": 1536
+  },
+  {
+    "id": "README.md-3",
+    "content": "- **Runtime:** Node.js 20 LTS\n- **Framework:** Express 4.x\n- **Base de datos:** PostgreSQL 15 (con extensión pg_vector para búsqueda semántica)\n- **Cache:** Redis 7\n- **Auth:** JWT (RS256) + Refresh t...",
+    "metadata": {
+      "source": "README.md",
+      "heading": "## Requisitos previos",
+      "position": 3,
+      "charCount": 393
+    },
+    "embeddingsPreview": [
+      -0.0186614990234375,
+      0.017822265625,
+      0.039154052734375,
+      -0.053680419921875,
+      0.0191497802734375
+    ],
+    "embeddingDims": 1536
+  },
+  {
+    "id": "README.md-4",
+    "content": "- Node.js >= 20.0.0\n- PostgreSQL >= 15\n- Redis >= 7\n- npm >= 10\n\n## Instalación\n\n### 1. Clonar el repositorio\n\n```bash\ngit clone https://github.com/taskflow/api.git\ncd api\n```\n\n### 2. Instalar depende...",
+    "metadata": {
+      "source": "README.md",
+      "heading": "## Instalación",
+      "position": 4,
+      "charCount": 687
+    },
+    "embeddingsPreview": [
+      0.012237548828125,
+      0.018798828125,
+      0.05987548828125,
+      -0.031341552734375,
+      0.021484375
+    ],
+    "embeddingDims": 1536
+  },
+  {
+    "id": "README.md-5",
+    "content": "El servidor estará disponible en `http://localhost:3000`.\n\n## Variables de entorno\n\n```env\n# Servidor\nNODE_ENV=development\nPORT=3000\n\n# Base de datos PostgreSQL\nDATABASE_URL=postgresql://user:password...",
+    "metadata": {
+      "source": "README.md",
+      "heading": "## Variables de entorno",
+      "position": 5,
+      "charCount": 700
+    },
+    "embeddingsPreview": [
+      -0.01165008544921875,
+      0.001659393310546875,
+      0.048553466796875,
+      -0.039154052734375,
+      0.0250244140625
+    ],
+    "embeddingDims": 1536
+  },
+  {
+    "id": "README.md-6",
+    "content": "# Rate limiting\nRATE_LIMIT_WINDOW_MS=60000\nRATE_LIMIT_MAX_REQUESTS=100\n```\n\n## Estructura del proyecto\n\n```\ntaskflow-api/\n├── src/\n│   ├── index.ts              # Entry point\n│   ├── app.ts           ...",
+    "metadata": {
+      "source": "README.md",
+      "heading": "## Estructura del proyecto",
+      "position": 6,
+      "charCount": 1191
+    },
+    "embeddingsPreview": [
+      0.006847381591796875,
+      -0.016204833984375,
+      0.032257080078125,
+      -0.0310516357421875,
+      0.02166748046875
+    ],
+    "embeddingDims": 1536
+  },
+  {
+    "id": "README.md-7",
+    "content": "```\ntaskflow-api/\n├── src/\n│   ├── index.ts              # Entry point\n│   ├── app.ts                # Configuración de Express\n│   ├── routes/\n│   │   ├── auth.ts           # Rutas de autenticación\n│...",
+    "metadata": {
+      "source": "README.md",
+      "heading": "## Correr en producción",
+      "position": 7,
+      "charCount": 1399
+    },
+    "embeddingsPreview": [
+      0.010498046875,
+      -0.012451171875,
+      0.0419921875,
+      -0.02862548828125,
+      0.01285552978515625
+    ],
+    "embeddingDims": 1536
+  },
+  {
+    "id": "README.md-8",
+    "content": "```bash\nnpm install -g pm2\npm2 start dist/index.js --name taskflow-api\npm2 startup\npm2 save\n```\n\n## Scripts disponibles\n\n| Script | Descripción |\n|--------|-------------|\n| `npm run dev` | Inicia en m...",
+    "metadata": {
+      "source": "README.md",
+      "heading": "## Scripts disponibles",
+      "position": 8,
+      "charCount": 693
+    },
+    "embeddingsPreview": [
+      0.0204010009765625,
+      0.01442718505859375,
+      0.038909912109375,
+      -0.05206298828125,
+      -0.004367828369140625
+    ],
+    "embeddingDims": 1536
+  },
+  {
+    "id": "README.md-9",
+    "content": "| Script | Descripción |\n|--------|-------------|\n| `npm run dev` | Inicia en modo desarrollo con hot-reload |\n| `npm run build` | Compila TypeScript a JavaScript |\n| `npm start` | Inicia el servidor ...",
+    "metadata": {
+      "source": "README.md",
+      "heading": "## Contribución",
+      "position": 9,
+      "charCount": 862
+    },
+    "embeddingsPreview": [
+      0.011322021484375,
+      0.026153564453125,
+      0.0264129638671875,
+      -0.017364501953125,
+      0.0010690689086914062
+    ],
+    "embeddingDims": 1536
+  },
+  {
+    "id": "README.md-10",
+    "content": "Por favor lee [CONTRIBUTING.md](./CONTRIBUTING.md) antes de contribuir.\n\n## Soporte\n\n- **Documentación:** https://docs.taskflow.app\n- **Issues:** https://github.com/taskflow/api/issues\n- **Discord:** ...",
+    "metadata": {
+      "source": "README.md",
+      "heading": "## Soporte",
+      "position": 10,
+      "charCount": 261
+    },
+    "embeddingsPreview": [
+      0.0175628662109375,
+      0.011749267578125,
+      0.055084228515625,
+      -0.008026123046875,
+      0.01459503173828125
+    ],
+    "embeddingDims": 1536
+  },
+  {
+    "id": "README.md-11",
+    "content": "- **Documentación:** https://docs.taskflow.app\n- **Issues:** https://github.com/taskflow/api/issues\n- **Discord:** https://discord.gg/taskflow\n- **Email:** support@taskflow.app\n\n## Licencia\n\nMIT — ver...",
+    "metadata": {
+      "source": "README.md",
+      "heading": "## Licencia",
+      "position": 11,
+      "charCount": 236
+    },
+    "embeddingsPreview": [
+      0.0034580230712890625,
+      0.061676025390625,
+      -0.0009245872497558594,
+      -0.0154876708984375,
+      0.008880615234375
+    ],
+    "embeddingDims": 1536
+  }
+]
